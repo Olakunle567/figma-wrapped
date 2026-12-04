@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Figma Wrapped</title>
+<meta name="description" content="Your year in Figma — versions, streaks, collaborators, colors and fonts." />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<main id="setup" class="screen">
+  <h1>Figma <span class="grad">Wrapped</span></h1>
+  <p class="lede">Your year in Figma, as a stack of story cards. Everything runs in your browser — your token never leaves this page except to call <code>api.figma.com</code>.</p>
+
+  <form id="form">
+    <label>Personal access token
+      <input id="token" type="password" placeholder="figd_…" autocomplete="off" required />
+      <small>Figma → Settings → Security → Personal access tokens. Scopes: <code>file_content:read</code>, <code>file_versions:read</code>, <code>file_comments:read</code>, <code>projects:read</code>.</small>
+    </label>
+    <label>Team ID(s)
+      <input id="teams" placeholder="1234567890, 9876543210" required />
+      <small>Open your team in Figma — the number after <code>/team/</code> in the URL. Comma-separate several.</small>
+    </label>
+    <label>Year
+      <input id="year" type="number" min="2016" max="2100" />
+    </label>
+    <label class="check"><input id="deep" type="checkbox" checked /> Scan top files for colors &amp; fonts (slower)</label>
+    <div class="row">
+      <button type="submit">Wrap my year</button>
+      <button type="button" id="demo" class="ghost">Try demo data</button>
+    </div>
+    <label class="check"><input id="remember" type="checkbox" /> Remember token on this device</label>
+  </form>
+  <div id="progress" hidden><div class="bar"><i></i></div><p id="status"></p></div>
+  <p id="error" class="error" hidden></p>
+</main>
+
+<section id="story" class="screen" hidden>
+  <div id="ticks"></div>
+  <div id="card"></div>
+  <nav>
+    <button id="prev" class="ghost">←</button>
+    <button id="share" class="ghost">Download card</button>
+    <button id="next">→</button>
+  </nav>
+</section>
+
+<script src="src/figma.js"></script>
+<script src="src/stats.js"></script>
+<script src="src/demo.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
